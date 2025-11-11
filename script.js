@@ -20,40 +20,63 @@ function renderTodos() {
 
   const today = new Date().toISOString().split("T")[0];
 
-  todoList.forEach((todo, index) => {
-    const li = document.createElement("li");
-    li.className = todo.completed ? "completed" : "";
-    li.innerHTML = `
-      <span>
-        ${todo.name} - ${todo.date} - 
-        <span class="priority-${todo.priority}">${todo.priority}</span>
-      </span>
-      <span>
-        <button class="action-btn complete">${todo.completed ? "Undo" : "✔"}</button>
-        <button class="action-btn delete">✖</button>
-      </span>
-    `;
+  const todayTodos = todoList.filter(t => !t.completed && t.date === today);
+  const futureTodos = todoList.filter(t => !t.completed && t.date > today);
+  const completedTodos = todoList.filter(t => t.completed);
 
-    li.querySelector(".complete").addEventListener("click", () => {
-      todoList[index].completed = !todoList[index].completed;
+  todayTodos.forEach((todo, i) => todayList.appendChild(createTodoElement(todo, i + 1)));
+  futureTodos.forEach((todo, i) => futureList.appendChild(createTodoElement(todo, i + 1)));
+  completedTodos.forEach((todo, i) => completedList.appendChild(createTodoElement(todo, i + 1, true)));
+}
+
+function createTodoElement(todo, number, isCompleted = false) {
+  const li = document.createElement("li");
+  li.className = isCompleted ? "completed" : "pending";
+
+  const infoDiv = document.createElement("div");
+  infoDiv.className = "task-info";
+  infoDiv.innerHTML = `
+    <span>${number}. ${todo.name}</span>
+    <span>${todo.date}</span>
+    <span>Priority: ${todo.priority}</span>
+  `;
+
+  const btnSpan = document.createElement("span");
+
+  if (!isCompleted) {
+    const completeBtn = document.createElement("button");
+    completeBtn.className = "action-btn complete";
+    completeBtn.textContent = "✔";
+    completeBtn.addEventListener("click", () => {
+      todo.completed = true;
       saveTodos();
       renderTodos();
     });
 
-    li.querySelector(".delete").addEventListener("click", () => {
-      todoList.splice(index, 1);
+    const deleteBtn = document.createElement("button");
+    deleteBtn.className = "action-btn delete";
+    deleteBtn.textContent = "🗑️";
+    deleteBtn.addEventListener("click", () => {
+      todoList = todoList.filter(t => t !== todo);
       saveTodos();
       renderTodos();
     });
 
-    if (todo.completed) {
-      completedList.appendChild(li);
-    } else if (todo.date === today) {
-      todayList.appendChild(li);
-    } else if (todo.date > today) {
-      futureList.appendChild(li);
-    }
-  });
+    btnSpan.append(completeBtn, deleteBtn);
+  } else {
+    const deleteBtn = document.createElement("button");
+    deleteBtn.className = "action-btn delete";
+    deleteBtn.textContent = "🗑️";
+    deleteBtn.addEventListener("click", () => {
+      todoList = todoList.filter(t => t !== todo);
+      saveTodos();
+      renderTodos();
+    });
+    btnSpan.append(deleteBtn);
+  }
+
+  li.append(infoDiv, btnSpan);
+  return li;
 }
 
 addBtn.addEventListener("click", () => {
@@ -66,13 +89,7 @@ addBtn.addEventListener("click", () => {
     return;
   }
 
-  const newTodo = {
-    name,
-    date,
-    priority: pri,
-    completed: false
-  };
-
+  const newTodo = { name, date, priority: pri, completed: false };
   todoList.push(newTodo);
   saveTodos();
   renderTodos();
