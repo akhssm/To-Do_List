@@ -1,0 +1,84 @@
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 30px;
+  background: #fff;
+}
+
+.title {
+  font-size: 70px;
+  font-weight: bold;
+  margin-bottom: 40px;
+}
+
+.input-section {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+
+.input-section input,
+.input-section select {
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid #000;
+  width: 250px;
+}
+
+#addBtn {
+  background: #000;
+  color: white;
+  border: none;
+  padding: 14px 25px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+#addBtn:hover {
+  background: #444;
+}
+
+h2 {
+  text-align: left;
+  margin-top: 40px;
+  font-size: 28px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  text-align: left;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #ccc;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 6px;
+}
+
+li.completed {
+  text-decoration: line-through;
+  background: #d1ffd1;
+}
+
+.priority-High { color: red; font-weight: bold; }
+.priority-Medium { color: orange; }
+.priority-Low { color: green; }
+
+button.action-btn {
+  margin-left: 10px;
+  padding: 5px 10px;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+button.delete { background: #f44336; color: white; }
+button.complete { background: #4caf50; color: white; }
